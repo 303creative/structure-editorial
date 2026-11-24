@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Structure · Museo Digital</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#f3efe7;--muted:#a49e92;--gold:#d79a52;--bg0:#0c0c0e}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.serif{font-family:Georgia,'Times New Roman',serif}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:90;transition:width .1s linear}
+.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* intro */
+.intro{position:relative;height:100vh;min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.intro .bg,.room .bg{position:absolute;inset:-8% 0;background-size:cover;background-position:center;z-index:0}
+.intro .veil{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 20%,rgba(12,12,14,.35),rgba(12,12,14,.9));z-index:1}
+.intro .in{position:relative;z-index:2;padding:0 24px;opacity:0;transform:translateY(18px);animation:rise 1.1s .15s forwards}
+.intro .eyebrow{letter-spacing:.42em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.intro h1{font-weight:500;font-size:clamp(52px,11vw,132px);line-height:.94;letter-spacing:.01em;margin:18px 0 0}
+.intro .sub{font-size:clamp(15px,2.4vw,20px);color:var(--muted);letter-spacing:.3em;text-transform:uppercase;margin-top:16px}
+.intro .desc{max-width:40em;margin:26px auto 0;color:#cfc9bd;line-height:1.7;font-size:16px}
+.cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;animation:bob 2.2s infinite}
+.cue span{display:block;width:1px;height:34px;background:linear-gradient(var(--gold),transparent)}
+/* rooms */
+.room{position:relative;min-height:100vh;padding:14vh 0 16vh;overflow:hidden}
+.room .bg{background-size:cover;background-position:center;z-index:0;filter:saturate(.9)}
+.room::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,10,12,.82),rgba(10,10,12,.7) 40%,rgba(10,10,12,.92))}
+.room .wall,.room .gallery{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.wall{max-width:760px;margin:0 auto 7vh;text-align:center;opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
+.wall.show{opacity:1;transform:none}
+.label{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-size:12px;letter-spacing:.26em;text-transform:uppercase}
+.label .line{width:30px;height:1px;background:var(--gold);display:inline-block}
+.wall h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(34px,6vw,64px);line-height:1.04;margin:18px 0 0}
+.wall p{color:#d4cfc4;line-height:1.8;font-size:clamp(16px,1.6vw,19px);margin:22px auto 0;max-width:38em}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:clamp(28px,3vw,52px);align-items:center}
+.art{margin:0;opacity:0;transform:translateY(40px) scale(.98);transition:opacity .8s var(--d),transform .8s var(--d);display:flex;justify-content:center}
+.art.show{opacity:1;transform:none}
+.art.landscape{grid-column:span 2}
+.mat{background:#efe9db;padding:12px;border:1px solid rgba(0,0,0,.25);box-shadow:0 26px 50px -18px rgba(0,0,0,.8),0 2px 0 rgba(255,255,255,.04);cursor:zoom-in;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;position:relative}
+.mat::after{content:"";position:absolute;inset:12px;border:1px solid rgba(0,0,0,.12);pointer-events:none}
+.mat img{display:block;width:100%;height:auto;max-height:70vh;object-fit:cover}
+.art:hover .mat{transform:translateY(-8px) scale(1.015);box-shadow:0 40px 70px -20px rgba(0,0,0,.9)}
+/* outro */
+.outro{position:relative;min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:12vh 24px}
+.outro .bg{background-size:cover;background-position:center;z-index:0}
+.outro::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 90% at 50% 50%,rgba(10,10,12,.5),rgba(10,10,12,.95))}
+.outro .in{position:relative;z-index:2;max-width:46em}
+.outro h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(30px,5vw,56px);line-height:1.1;margin:0}
+.outro p{color:#cfc9bd;line-height:1.8;margin:22px 0 0}
+.outro a{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:15px 30px;border-radius:999px;background:var(--gold);color:#17120b;font-weight:600;text-decoration:none;letter-spacing:.02em}
+.foot{position:relative;z-index:2;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:40px 24px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,10,.95);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:94vw;max-height:88vh;background:#efe9db;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.lb .x{position:absolute;top:18px;right:24px;color:#fff;font-size:30px;background:none;border:none;cursor:pointer}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:44px;background:none;border:none;cursor:pointer;padding:0 20px;opacity:.75}
+.lb .prev{left:4px}.lb .next{right:4px}
+.lb .cap{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+@media (max-width:680px){.art.landscape{grid-column:span 1}.gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.wall,.art,.intro .in{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="grain"></div>
+
+
+
+
+  <section class="room" id="sala-local" data-bg="https://d8j0ntlcm91z4.cloudfront.net/user_2xer2BmVWuns6fBapceAXXZOrmH/hf_20261110_143832_f66bba8d-a4ac-4c4d-8b01-c1acb5c6ec80.png" style="--grad:linear-gradient(160deg,#17130e,#211a12)">
+    <div class="bg" style="background-image:linear-gradient(160deg,#17130e,#211a12)"></div>
+    <div class="wall show">
+      <div class="label"><span class="line"></span>Sala 01 · The space</div>
+      <h2>El local</h2>
+      <p>Todo empieza por el lugar. Un estudio pensado como escenario: luz, espejos y silencio de trabajo. Aquí el espacio no es fondo, es la primera declaración de intenciones.</p>
+    </div>
+    <div class="gallery">
+        <figure class="art portrait show" data-id="local-01" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-01-t.webp"><img src="galeria/img/local-01-t.jpg" alt="Structure — local-01" loading="lazy" decoding="async" data-id="local-01"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-02" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-02-t.webp"><img src="galeria/img/local-02-t.jpg" alt="Structure — local-02" loading="lazy" decoding="async" data-id="local-02"></picture></div>
+        </figure>
+        <figure class="art landscape show" data-id="local-03" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-03-t.webp"><img src="galeria/img/local-03-t.jpg" alt="Structure — local-03" loading="lazy" decoding="async" data-id="local-03"></picture></div>
+        </figure>
+        <figure class="art landscape show" data-id="local-04" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-04-t.webp"><img src="galeria/img/local-04-t.jpg" alt="Structure — local-04" loading="lazy" decoding="async" data-id="local-04"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-05" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-05-t.webp"><img src="galeria/img/local-05-t.jpg" alt="Structure — local-05" loading="lazy" decoding="async" data-id="local-05"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-06" style="--d:300ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-06-t.webp"><img src="galeria/img/local-06-t.jpg" alt="Structure — local-06" loading="lazy" decoding="async" data-id="local-06"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-07" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-07-t.webp"><img src="galeria/img/local-07-t.jpg" alt="Structure — local-07" loading="lazy" decoding="async" data-id="local-07"></picture></div>
+        </figure>
+        <figure class="art landscape show" data-id="local-08" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-08-t.webp"><img src="galeria/img/local-08-t.jpg" alt="Structure — local-08" loading="lazy" decoding="async" data-id="local-08"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-09" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-09-t.webp"><img src="galeria/img/local-09-t.jpg" alt="Structure — local-09" loading="lazy" decoding="async" data-id="local-09"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-10" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-10-t.webp"><img src="galeria/img/local-10-t.jpg" alt="Structure — local-10" loading="lazy" decoding="async" data-id="local-10"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-11" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-11-t.webp"><img src="galeria/img/local-11-t.jpg" alt="Structure — local-11" loading="lazy" decoding="async" data-id="local-11"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-12" style="--d:300ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-12-t.webp"><img src="galeria/img/local-12-t.jpg" alt="Structure — local-12" loading="lazy" decoding="async" data-id="local-12"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-13" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-13-t.webp"><img src="galeria/img/local-13-t.jpg" alt="Structure — local-13" loading="lazy" decoding="async" data-id="local-13"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-14" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-14-t.webp"><img src="galeria/img/local-14-t.jpg" alt="Structure — local-14" loading="lazy" decoding="async" data-id="local-14"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-15" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-15-t.webp"><img src="galeria/img/local-15-t.jpg" alt="Structure — local-15" loading="lazy" decoding="async" data-id="local-15"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-16" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-16-t.webp"><img src="galeria/img/local-16-t.jpg" alt="Structure — local-16" loading="lazy" decoding="async" data-id="local-16"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="local-17" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/local-17-t.webp"><img src="galeria/img/local-17-t.jpg" alt="Structure — local-17" loading="lazy" decoding="async" data-id="local-17"></picture></div>
+        </figure></div>
+  </section>
+  <section class="room" id="sala-gente" data-bg="https://d8j0ntlcm91z4.cloudfront.net/user_2xer2BmVWuns6fBapceAXXZOrmH/hf_20261110_143835_6fff0cae-32af-4c74-828f-a84c384049b3.png" style="--grad:linear-gradient(160deg,#0d0d10,#161419)">
+    <div class="bg" style="background-image:linear-gradient(160deg,#0d0d10,#161419)"></div>
+    <div class="wall show">
+      <div class="label"><span class="line"></span>Sala 02 · The people</div>
+      <h2>La gente</h2>
+      <p>Detrás de cada corte hay una persona que confía. Rostros, gestos y conversación: el oficio existe porque alguien se sienta en la silla y se deja acompañar.</p>
+    </div>
+    <div class="gallery">
+        <figure class="art portrait show" data-id="gente-01" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-01-t.webp"><img src="galeria/img/gente-01-t.jpg" alt="Structure — gente-01" loading="lazy" decoding="async" data-id="gente-01"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-02" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-02-t.webp"><img src="galeria/img/gente-02-t.jpg" alt="Structure — gente-02" loading="lazy" decoding="async" data-id="gente-02"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-03" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-03-t.webp"><img src="galeria/img/gente-03-t.jpg" alt="Structure — gente-03" loading="lazy" decoding="async" data-id="gente-03"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-04" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-04-t.webp"><img src="galeria/img/gente-04-t.jpg" alt="Structure — gente-04" loading="lazy" decoding="async" data-id="gente-04"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-05" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-05-t.webp"><img src="galeria/img/gente-05-t.jpg" alt="Structure — gente-05" loading="lazy" decoding="async" data-id="gente-05"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-06" style="--d:300ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-06-t.webp"><img src="galeria/img/gente-06-t.jpg" alt="Structure — gente-06" loading="lazy" decoding="async" data-id="gente-06"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-07" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-07-t.webp"><img src="galeria/img/gente-07-t.jpg" alt="Structure — gente-07" loading="lazy" decoding="async" data-id="gente-07"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-08" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-08-t.webp"><img src="galeria/img/gente-08-t.jpg" alt="Structure — gente-08" loading="lazy" decoding="async" data-id="gente-08"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-09" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-09-t.webp"><img src="galeria/img/gente-09-t.jpg" alt="Structure — gente-09" loading="lazy" decoding="async" data-id="gente-09"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-10" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-10-t.webp"><img src="galeria/img/gente-10-t.jpg" alt="Structure — gente-10" loading="lazy" decoding="async" data-id="gente-10"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-11" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-11-t.webp"><img src="galeria/img/gente-11-t.jpg" alt="Structure — gente-11" loading="lazy" decoding="async" data-id="gente-11"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-12" style="--d:300ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-12-t.webp"><img src="galeria/img/gente-12-t.jpg" alt="Structure — gente-12" loading="lazy" decoding="async" data-id="gente-12"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-13" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-13-t.webp"><img src="galeria/img/gente-13-t.jpg" alt="Structure — gente-13" loading="lazy" decoding="async" data-id="gente-13"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-14" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-14-t.webp"><img src="galeria/img/gente-14-t.jpg" alt="Structure — gente-14" loading="lazy" decoding="async" data-id="gente-14"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-15" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-15-t.webp"><img src="galeria/img/gente-15-t.jpg" alt="Structure — gente-15" loading="lazy" decoding="async" data-id="gente-15"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-16" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-16-t.webp"><img src="galeria/img/gente-16-t.jpg" alt="Structure — gente-16" loading="lazy" decoding="async" data-id="gente-16"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="gente-17" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/gente-17-t.webp"><img src="galeria/img/gente-17-t.jpg" alt="Structure — gente-17" loading="lazy" decoding="async" data-id="gente-17"></picture></div>
+        </figure></div>
+  </section>
+  <section class="room" id="sala-oficio" data-bg="https://d8j0ntlcm91z4.cloudfront.net/user_2xer2BmVWuns6fBapceAXXZOrmH/hf_20261110_143840_522a5e74-5455-49e2-8de7-21cb27716ccb.png" style="--grad:linear-gradient(160deg,#101112,#1a1b1d)">
+    <div class="bg" style="background-image:linear-gradient(160deg,#101112,#1a1b1d)"></div>
+    <div class="wall show">
+      <div class="label"><span class="line"></span>Sala 03 · The craft</div>
+      <h2>El oficio</h2>
+      <p>Las manos que saben. Tijera, máquina y tiempo. La técnica no se improvisa: se repite hasta volverse precisión tranquila, casi invisible.</p>
+    </div>
+    <div class="gallery">
+        <figure class="art portrait show" data-id="oficio-01" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/oficio-01-t.webp"><img src="galeria/img/oficio-01-t.jpg" alt="Structure — oficio-01" loading="lazy" decoding="async" data-id="oficio-01"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="oficio-02" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/oficio-02-t.webp"><img src="galeria/img/oficio-02-t.jpg" alt="Structure — oficio-02" loading="lazy" decoding="async" data-id="oficio-02"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="oficio-03" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/oficio-03-t.webp"><img src="galeria/img/oficio-03-t.jpg" alt="Structure — oficio-03" loading="lazy" decoding="async" data-id="oficio-03"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="oficio-04" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/oficio-04-t.webp"><img src="galeria/img/oficio-04-t.jpg" alt="Structure — oficio-04" loading="lazy" decoding="async" data-id="oficio-04"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="oficio-05" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/oficio-05-t.webp"><img src="galeria/img/oficio-05-t.jpg" alt="Structure — oficio-05" loading="lazy" decoding="async" data-id="oficio-05"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="oficio-06" style="--d:300ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/oficio-06-t.webp"><img src="galeria/img/oficio-06-t.jpg" alt="Structure — oficio-06" loading="lazy" decoding="async" data-id="oficio-06"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="oficio-07" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/oficio-07-t.webp"><img src="galeria/img/oficio-07-t.jpg" alt="Structure — oficio-07" loading="lazy" decoding="async" data-id="oficio-07"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="oficio-08" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/oficio-08-t.webp"><img src="galeria/img/oficio-08-t.jpg" alt="Structure — oficio-08" loading="lazy" decoding="async" data-id="oficio-08"></picture></div>
+        </figure>
+        <figure class="art landscape show" data-id="oficio-09" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/oficio-09-t.webp"><img src="galeria/img/oficio-09-t.jpg" alt="Structure — oficio-09" loading="lazy" decoding="async" data-id="oficio-09"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="oficio-10" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/oficio-10-t.webp"><img src="galeria/img/oficio-10-t.jpg" alt="Structure — oficio-10" loading="lazy" decoding="async" data-id="oficio-10"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="oficio-11" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/oficio-11-t.webp"><img src="galeria/img/oficio-11-t.jpg" alt="Structure — oficio-11" loading="lazy" decoding="async" data-id="oficio-11"></picture></div>
+        </figure></div>
+  </section>
+  <section class="room" id="sala-detalle" data-bg="https://d8j0ntlcm91z4.cloudfront.net/user_2xer2BmVWuns6fBapceAXXZOrmH/hf_20261110_143842_faf7b22f-90e9-4ec0-9901-f9a1ff336b55.png" style="--grad:linear-gradient(160deg,#0c0b0a,#161310)">
+    <div class="bg" style="background-image:linear-gradient(160deg,#0c0b0a,#161310)"></div>
+    <div class="wall show">
+      <div class="label"><span class="line"></span>Sala 04 · The detail</div>
+      <h2>El detalle</h2>
+      <p>La diferencia vive en lo pequeño. Una línea limpia, el filo de una herramienta, la textura del cabello. Lo que casi nadie nota es justo lo que lo cambia todo.</p>
+    </div>
+    <div class="gallery">
+        <figure class="art portrait show" data-id="detalle-01" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-01-t.webp"><img src="galeria/img/detalle-01-t.jpg" alt="Structure — detalle-01" loading="lazy" decoding="async" data-id="detalle-01"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-02" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-02-t.webp"><img src="galeria/img/detalle-02-t.jpg" alt="Structure — detalle-02" loading="lazy" decoding="async" data-id="detalle-02"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-03" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-03-t.webp"><img src="galeria/img/detalle-03-t.jpg" alt="Structure — detalle-03" loading="lazy" decoding="async" data-id="detalle-03"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-04" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-04-t.webp"><img src="galeria/img/detalle-04-t.jpg" alt="Structure — detalle-04" loading="lazy" decoding="async" data-id="detalle-04"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-05" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-05-t.webp"><img src="galeria/img/detalle-05-t.jpg" alt="Structure — detalle-05" loading="lazy" decoding="async" data-id="detalle-05"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-06" style="--d:300ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-06-t.webp"><img src="galeria/img/detalle-06-t.jpg" alt="Structure — detalle-06" loading="lazy" decoding="async" data-id="detalle-06"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-07" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-07-t.webp"><img src="galeria/img/detalle-07-t.jpg" alt="Structure — detalle-07" loading="lazy" decoding="async" data-id="detalle-07"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-08" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-08-t.webp"><img src="galeria/img/detalle-08-t.jpg" alt="Structure — detalle-08" loading="lazy" decoding="async" data-id="detalle-08"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-09" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-09-t.webp"><img src="galeria/img/detalle-09-t.jpg" alt="Structure — detalle-09" loading="lazy" decoding="async" data-id="detalle-09"></picture></div>
+        </figure>
+        <figure class="art landscape show" data-id="detalle-10" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-10-t.webp"><img src="galeria/img/detalle-10-t.jpg" alt="Structure — detalle-10" loading="lazy" decoding="async" data-id="detalle-10"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-11" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-11-t.webp"><img src="galeria/img/detalle-11-t.jpg" alt="Structure — detalle-11" loading="lazy" decoding="async" data-id="detalle-11"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-12" style="--d:300ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-12-t.webp"><img src="galeria/img/detalle-12-t.jpg" alt="Structure — detalle-12" loading="lazy" decoding="async" data-id="detalle-12"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-13" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-13-t.webp"><img src="galeria/img/detalle-13-t.jpg" alt="Structure — detalle-13" loading="lazy" decoding="async" data-id="detalle-13"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-14" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-14-t.webp"><img src="galeria/img/detalle-14-t.jpg" alt="Structure — detalle-14" loading="lazy" decoding="async" data-id="detalle-14"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-15" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-15-t.webp"><img src="galeria/img/detalle-15-t.jpg" alt="Structure — detalle-15" loading="lazy" decoding="async" data-id="detalle-15"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-16" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-16-t.webp"><img src="galeria/img/detalle-16-t.jpg" alt="Structure — detalle-16" loading="lazy" decoding="async" data-id="detalle-16"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-17" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-17-t.webp"><img src="galeria/img/detalle-17-t.jpg" alt="Structure — detalle-17" loading="lazy" decoding="async" data-id="detalle-17"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-18" style="--d:300ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-18-t.webp"><img src="galeria/img/detalle-18-t.jpg" alt="Structure — detalle-18" loading="lazy" decoding="async" data-id="detalle-18"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-19" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-19-t.webp"><img src="galeria/img/detalle-19-t.jpg" alt="Structure — detalle-19" loading="lazy" decoding="async" data-id="detalle-19"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="detalle-20" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/detalle-20-t.webp"><img src="galeria/img/detalle-20-t.jpg" alt="Structure — detalle-20" loading="lazy" decoding="async" data-id="detalle-20"></picture></div>
+        </figure></div>
+  </section>
+  <section class="room" id="sala-ritual" data-bg="https://d8j0ntlcm91z4.cloudfront.net/user_2xer2BmVWuns6fBapceAXXZOrmH/hf_20261110_143953_541f5c29-8a18-449b-a7d4-e4704b6b604e.png" style="--grad:linear-gradient(160deg,#17120b,#241a10)">
+    <div class="bg" style="background-image:linear-gradient(160deg,#17120b,#241a10)"></div>
+    <div class="wall show">
+      <div class="label"><span class="line"></span>Sala 05 · The ritual & the result</div>
+      <h2>El ritual y el resultado</h2>
+      <p>Más que un servicio, una pausa. El ritual se cierra con un resultado que se lleva puesto: la seguridad de salir distinto a como se entró.</p>
+    </div>
+    <div class="gallery">
+        <figure class="art portrait show" data-id="ritual-01" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-01-t.webp"><img src="galeria/img/ritual-01-t.jpg" alt="Structure — ritual-01" loading="lazy" decoding="async" data-id="ritual-01"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-02" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-02-t.webp"><img src="galeria/img/ritual-02-t.jpg" alt="Structure — ritual-02" loading="lazy" decoding="async" data-id="ritual-02"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-03" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-03-t.webp"><img src="galeria/img/ritual-03-t.jpg" alt="Structure — ritual-03" loading="lazy" decoding="async" data-id="ritual-03"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-04" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-04-t.webp"><img src="galeria/img/ritual-04-t.jpg" alt="Structure — ritual-04" loading="lazy" decoding="async" data-id="ritual-04"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-05" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-05-t.webp"><img src="galeria/img/ritual-05-t.jpg" alt="Structure — ritual-05" loading="lazy" decoding="async" data-id="ritual-05"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-06" style="--d:300ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-06-t.webp"><img src="galeria/img/ritual-06-t.jpg" alt="Structure — ritual-06" loading="lazy" decoding="async" data-id="ritual-06"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-07" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-07-t.webp"><img src="galeria/img/ritual-07-t.jpg" alt="Structure — ritual-07" loading="lazy" decoding="async" data-id="ritual-07"></picture></div>
+        </figure>
+        <figure class="art landscape show" data-id="ritual-08" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-08-t.webp"><img src="galeria/img/ritual-08-t.jpg" alt="Structure — ritual-08" loading="lazy" decoding="async" data-id="ritual-08"></picture></div>
+        </figure>
+        <figure class="art landscape show" data-id="ritual-09" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-09-t.webp"><img src="galeria/img/ritual-09-t.jpg" alt="Structure — ritual-09" loading="lazy" decoding="async" data-id="ritual-09"></picture></div>
+        </figure>
+        <figure class="art landscape show" data-id="ritual-10" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-10-t.webp"><img src="galeria/img/ritual-10-t.jpg" alt="Structure — ritual-10" loading="lazy" decoding="async" data-id="ritual-10"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-11" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-11-t.webp"><img src="galeria/img/ritual-11-t.jpg" alt="Structure — ritual-11" loading="lazy" decoding="async" data-id="ritual-11"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-12" style="--d:300ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-12-t.webp"><img src="galeria/img/ritual-12-t.jpg" alt="Structure — ritual-12" loading="lazy" decoding="async" data-id="ritual-12"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-13" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-13-t.webp"><img src="galeria/img/ritual-13-t.jpg" alt="Structure — ritual-13" loading="lazy" decoding="async" data-id="ritual-13"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-14" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-14-t.webp"><img src="galeria/img/ritual-14-t.jpg" alt="Structure — ritual-14" loading="lazy" decoding="async" data-id="ritual-14"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-15" style="--d:120ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-15-t.webp"><img src="galeria/img/ritual-15-t.jpg" alt="Structure — ritual-15" loading="lazy" decoding="async" data-id="ritual-15"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-16" style="--d:180ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-16-t.webp"><img src="galeria/img/ritual-16-t.jpg" alt="Structure — ritual-16" loading="lazy" decoding="async" data-id="ritual-16"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-17" style="--d:240ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-17-t.webp"><img src="galeria/img/ritual-17-t.jpg" alt="Structure — ritual-17" loading="lazy" decoding="async" data-id="ritual-17"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-18" style="--d:300ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-18-t.webp"><img src="galeria/img/ritual-18-t.jpg" alt="Structure — ritual-18" loading="lazy" decoding="async" data-id="ritual-18"></picture></div>
+        </figure>
+        <figure class="art landscape show" data-id="ritual-19" style="--d:0ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-19-t.webp"><img src="galeria/img/ritual-19-t.jpg" alt="Structure — ritual-19" loading="lazy" decoding="async" data-id="ritual-19"></picture></div>
+        </figure>
+        <figure class="art portrait show" data-id="ritual-20" style="--d:60ms">
+          <div class="mat"><picture><source type="image/webp" srcset="galeria/img/ritual-20-t.webp"><img src="galeria/img/ritual-20-t.jpg" alt="Structure — ritual-20" loading="lazy" decoding="async" data-id="ritual-20"></picture></div>
+        </figure></div>
+  </section>
+
+<section class="outro">
+  <div class="bg" data-bg="https://d8j0ntlcm91z4.cloudfront.net/user_2xer2BmVWuns6fBapceAXXZOrmH/hf_20261110_143956_ecbe7a67-7882-4963-a957-202d22e782a0.png" style="background-image:linear-gradient(160deg,#141019,#0c0c0e)"></div>
+  <div class="in">
+    <h2 class="serif">El oficio, en exposición.</h2>
+    <p>Gracias por recorrer el estudio. Lo que viste aquí vive, cada día, en una silla de Brickell.</p>
+    <a href="https://www.structuremenstudio.com/services.html">Reservar una cita →</a>
+  </div>
+</section>
+<div class="foot">© Structure Men's Studio · Museo Digital</div>
+
+<div class="lb" id="lb">
+  <button class="x" id="lbx" aria-label="Cerrar">&times;</button>
+  <button class="nav prev" id="lbprev" aria-label="Anterior">&#8249;</button>
+  <img id="lbimg" src="" alt="">
+  <button class="nav next" id="lbnext" aria-label="Siguiente">&#8250;</button>
+  <div class="cap" id="lbcap"></div>
+</div>
+
+<script>
+const RM=!window.matchMedia||window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+// load CDN backgrounds (fallback gradient stays if they fail)
+document.querySelectorAll('[data-bg]').forEach(el=>{
+  const u=el.getAttribute('data-bg');const im=new Image();
+  im.onload=()=>{el.style.backgroundImage="url('"+u+"')";};im.src=u;
+});
+// progress
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);prog.style.width=(p*100)+'%';if(!RM)parallax();},{passive:true});
+// reveal
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.wall,.art').forEach(el=>RM?el.classList.add('show'):io.observe(el));
+// parallax backgrounds
+function parallax(){document.querySelectorAll('.room,.intro,.outro').forEach(s=>{const b=s.querySelector('.bg');if(!b)return;const r=s.getBoundingClientRect();const off=(r.top/innerHeight)*-40;b.style.transform='translateY('+off.toFixed(1)+'px)';});}
+if(!RM)parallax();
+// lightbox
+const order=[...document.querySelectorAll('.art')].map(a=>a.dataset.id);
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');let cur=null;
+function open(id){cur=id;const w=new Image();w.onload=()=>lbimg.src=w.src;w.src='galeria/img/'+id+'-l.webp';lbimg.src='galeria/img/'+id+'-l.jpg';lbcap.textContent=id;lb.classList.add('open');}
+function step(d){let i=order.indexOf(cur);i=(i+d+order.length)%order.length;open(order[i]);}
+document.querySelectorAll('.mat').forEach(m=>m.addEventListener('click',()=>open(m.querySelector('img').dataset.id)));
+document.getElementById('lbx').onclick=()=>lb.classList.remove('open');
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open');});
+document.getElementById('lbprev').onclick=e=>{e.stopPropagation();step(-1);};
+document.getElementById('lbnext').onclick=e=>{e.stopPropagation();step(1);};
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+</script>
+</body>
+</html>
