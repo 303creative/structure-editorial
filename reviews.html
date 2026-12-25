@@ -57,7 +57,7 @@ form.rev textarea{min-height:92px;resize:vertical}
 
 <div class="summary" id="summary">
  <div><div class="big" id="avg">—</div><div class="stars" id="avgStars">★★★★★</div></div>
- <div><div class="muted"><span id="count">79</span> reviews on Google</div><div class="muted">Structure Men's Studio · West Brickell</div></div>
+ <div><div class="muted"><span id="count">97</span> reviews on Google</div><div class="muted">Structure Men's Studio · West Brickell</div></div>
 </div>
 
 <h2>What clients say</h2>
@@ -92,7 +92,7 @@ form.rev textarea{min-height:92px;resize:vertical}
  <div><b>Structure Men's Studio</b> — Precision barbershop</div>
  <div style="margin-top:4px">1110 SW 2nd Ave, Suite 4, West Brickell, Miami, FL 33130</div>
  <div style="margin-top:4px">By appointment only</div>
- <div style="margin-top:12px"><a class="cta" href="https://web.getsquire.com/brands/bri-barber-331" style="margin-top:0">Book an appointment</a> <a class="cta" href="tel:+13475004037" style="margin-top:0;background:none;color:#E9E0D3;border:1px solid #2A2A2C">Call · (347) 500-4037</a></div>
+ <div style="margin-top:12px"><a class="cta" href="https://web.getsquire.com/brands/bri-barber-331" style="margin-top:0">Book an appointment</a> <a class="cta" href="https://www.google.com/maps?cid=2765854013794570758" target="_blank" rel="noopener" style="margin-top:0">★ Leave a Google review</a> <a class="cta" href="tel:+13475004037" style="margin-top:0;background:none;color:#E9E0D3;border:1px solid #2A2A2C">Call · (347) 500-4037</a></div>
  <p class="muted" style="margin-top:12px;font-size:12px">Had a great experience? You can also leave a Google review — no purchase or reward required.</p>
 </div>
 
@@ -117,7 +117,7 @@ function render(){
  else cards.innerHTML=list.map(r=>`<div class="card"><div class="top"><div class="avatar">${(r.name||'?')[0]}</div><div style="flex:1"><div class="name">${r.name}</div><div class="date">${r.date||''}</div></div><div class="stars">${starStr(r.stars)}</div></div><div class="rev">${r.text}</div>${r.service?`<span class="svc">${r.service}</span>`:''}${r.source?`<span class="svc" style="border-color:#B89A6A;color:#B89A6A;margin-left:6px">${r.source}</span>`:''}</div>`).join('');
  document.getElementById('avg').textContent='4.9';
  document.getElementById('avgStars').textContent='★★★★★';
- document.getElementById('count').textContent='79';
+ document.getElementById('count').textContent='97';
  document.getElementById('summary').style.display='flex';
 }
 const chips=document.getElementById('chips');
