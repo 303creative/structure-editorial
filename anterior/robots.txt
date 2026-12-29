@@ -1,0 +1,26 @@
+# Structure Men's Studio — robots.txt
+# Todas las páginas comerciales son indexables. Las exportaciones antiguas
+# .dc.html se redirigen con 301 (ver vercel.json), no se bloquean.
+
+User-agent: *
+Allow: /
+Disallow: /galeria-curaduria-s4t9x.html
+Disallow: /galeria/
+
+# Crawlers de IA — permitidos para visibilidad en ChatGPT, Gemini, Claude, Perplexity
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.structuremenstudio.com/sitemap.xml

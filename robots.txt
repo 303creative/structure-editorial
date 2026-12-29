@@ -6,6 +6,7 @@ User-agent: *
 Allow: /
 Disallow: /galeria-curaduria-s4t9x.html
 Disallow: /galeria/
+Disallow: /anterior/   # respaldo de la web anterior, no indexar
 
 # Crawlers de IA — permitidos para visibilidad en ChatGPT, Gemini, Claude, Perplexity
 User-agent: GPTBot
